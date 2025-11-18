@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://j8pnjjf4vlcq"]
+
+[ext_resource type="PackedScene" uid="uid://sg5em8rxgnqf" path="res://butterfly.tscn" id="1_eun5y"]
+[ext_resource type="Texture2D" uid="uid://cfniyy0ib5qsp" path="res://butterfly2.svg" id="2_cfdfe"]
+
+[node name="butterfly" instance=ExtResource("1_eun5y")]
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("2_cfdfe")

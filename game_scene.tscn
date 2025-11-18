@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3 uid="uid://c2rremm4slbfk"]
+
+[ext_resource type="Script" uid="uid://dfj7xffrp70k1" path="res://main.gd" id="1_mj2jn"]
+[ext_resource type="PackedScene" uid="uid://bmljb7tldr150" path="res://player.tscn" id="2_kdryc"]
+[ext_resource type="PackedScene" uid="uid://sg5em8rxgnqf" path="res://butterfly.tscn" id="3_6e45b"]
+[ext_resource type="PackedScene" uid="uid://j8pnjjf4vlcq" path="res:// butterfly2.tscn" id="4_e35lh"]
+[ext_resource type="PackedScene" uid="uid://bgbj5i786jcfo" path="res://diagonal_butterfly.tscn" id="5_udeyl"]
+
+[node name="gameScene" type="Node"]
+script = ExtResource("1_mj2jn")
+
+[node name="player" parent="." instance=ExtResource("2_kdryc")]
+position = Vector2(720, 762)
+
+[node name="butterfly" parent="." instance=ExtResource("3_6e45b")]
+position = Vector2(85, 955)
+
+[node name="butterfly2" parent="." instance=ExtResource("4_e35lh")]
+position = Vector2(35, 325)
+
+[node name="butterfly3" parent="." instance=ExtResource("5_udeyl")]
+position = Vector2(1330, 111)
+
+[node name="ScoreTimer" type="Timer" parent="."]
+
+[node name="startTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="ScoreTimer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="startTimer" to="." method="_on_start_timer_timeout"]
